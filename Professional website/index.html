@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unique Armor Website</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #000000;
+    }
+
+    /* HEADER */
+    .main-header {
+      width: 100%;
+      background: transparent;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.20);
+    }
+
+    .site-logo {
+      height: 75px;
+      width: 85px;
+      transform: scale(1.5);
+      margin: 4px 0 0 4px;
+    }
+
+    .nav-bar {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-bar a {
+      text-decoration: none;
+      padding: 10px 25px;
+      background: #115e29;
+      color: white;
+      font-size: 20px;
+      font-weight: 600;
+      border-radius: 10px;
+      transition: 0.25s ease;
+    }
+
+    .nav-bar a:hover {
+      background: #20a54a;
+      transform: translateY(-8px);
+    }
+
+    /* CAROUSEL */
+    .carousel-item img {
+      width: 100%;
+      height: 80vh;
+      object-fit: contain;
+      background: rgb(10, 7, 7);
+    }
+
+    /* SMALL BRAND SECTION */
+    .brand-section {
+      background: rgb(10, 7, 7);
+      padding: 60px 20px;
+      text-align: center;
+      color: aliceblue;
+    }
+
+    .brand-box {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+
+    .brand-box img {
+      width: 100%;
+      height: 200px;
+      object-fit: contain;
+      margin-bottom: 15px;
+    }
+
+    .explore-btn {
+      background: #115e29;
+      color: white;
+      padding: 10px 30px;
+      border-radius: 10px;
+      border: none;
+      font-size: 18px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+      transition: 0.2s ease;
+    }
+
+    .explore-btn:hover {
+      background: #083215;
+      box-shadow: 0px 0px 20px #115e29;
+    }
+
+    /* LARGE BRAND CONTAINERS */
+    .brand-container {
+      max-width: 1100px;
+      margin: 50px auto;
+      padding: 30px;
+      background: #201e1e00;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    }
+
+    .brand-box-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 55%;
+    }
+
+    .price-btn {
+      background: #115e29;
+      color: white;
+      padding: 10px 25px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      font-weight: 600;
+      width: 150px;
+    }
+
+    .price-btn:hover {
+      background: #0b431d;
+      cursor: pointer;
+    }
+
+    .brand-image {
+      max-width: 35%;
+      height: 180px;
+      object-fit: contain;
+      border-radius: 8px;
+      background-color: #ddd;
+    }
+
+    @media (max-width: 768px) {
+      .brand-box-container {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .brand-text,
+      .brand-image {
+        max-width: 100%;
+      }
+
+      .brand-image {
+        margin-top: 15px;
+        height: 180px;
+      }
+    }
+
+
+    /* ------------------------------- */
+    /*   ★ BRAND COLORS BELOW ★       */
+    /* ------------------------------- */
+
+    /* APPLE – Military Dark Green */
+    .apple-block {
+      background: rgba(0, 60, 0, 0.45);
+      box-shadow: 0 0 30px #115e29;
+    }
+
+    /* SAMSUNG – Desert Brown */
+    .samsung-block {
+      background: rgba(90, 65, 40, 0.45);
+      border-left: 5px solid #a57a52;
+    }
+
+    /* NOKIA – Gray + Blue Tint */
+    .nokia-block {
+      background: rgba(40, 40, 55, 0.50);
+      border-left: 5px solid #3c5bff;
+    }
+
+    .goup {
+      position: fixed;
+      top: 800px;
+      left: 1200px;
+      background-color: #8d633d;
+      padding: 10px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 100;
+    }
+
+    .goup:hover i {
+      transform: translateY(-8px);
+    }
+
+    .goup i {
+      color: #ddd;
+      transform: translateY(1px);
+      transition: 0.2s ease;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="main-header" id="top">
+    <div class="logo-area">
+      <img src="carousole/logos/logo...png" class="site-logo">
+    </div>
+
+    <nav class="nav-bar">
+      <a href="#">Home</a>
+      <a href="#">Products</a>
+      <a href="#">About</a>
+      <a href="#">Gallery</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <!-- CAROUSEL -->
+  <div class="goup"><a href="#top"><i class="fa-solid fa-angles-up"></i></a></i></div>
+  <div id="myCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2000">
+    <div class="carousel-inner">
+      <div class="carousel-item active"><img src="carousole/1.jpg"></div>
+      <div class="carousel-item"><img src="carousole/2.jpg"></div>
+      <div class="carousel-item"><img src="carousole/3.jpg"></div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+
+    <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+
+
+  <!-- SMALL BRAND SECTION -->
+  <section class="brand-section">
+    <h1>Welcome to <span style="font-family: 'Audiowide', sans-serif;">UNIQUE ARMOR</span></h1>
+    <h2>Website ! OUR BRANDS</h2>
+    <p style="color: gray; font-size:20px;">Please select any brand below.</p>
+
+    <div class="container mt-4">
+      <div class="row g-4">
+
+        <div class="col-md-4">
+          <div class="brand-box">
+            <img src="carousole/samsung.jpg">
+            <a href="#samsung" class="explore-btn">Explore</a>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="brand-box">
+            <img src="carousole/apple.png">
+            <a href="#apple" class="explore-btn">Explore</a>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="brand-box">
+            <img src="carousole/Nokia .jpg">
+            <a href="#nokia" class="explore-btn">Explore</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- LARGE BRAND CONTAINERS -->
+  <div class="brand-container">
+
+    <!-- APPLE -->
+    <center><i>
+        <h2 id="apple" style="color: rgb(17,102,66);font-family: 'Audiowide', sans-serif; margin-bottom: 40px; font-size: 50px;">APPLE</h2>
+      </i></center>
+    <div class="apple">
+      <div class="brand-box-container apple-block">
+        <div class="brand-text">
+          <h4 style="color:red;">Apple Model Name</h4>
+          <p style="color:white;">water gun for kids</p>
+
+          <p style="font-size: 18px;">
+            <span style="text-decoration: line-through; color: gray; font-weight:600;">$499</span>
+            &nbsp;
+            <span style="color: rgb(6,184,6); font-size:22px; font-weight:700;">$349</span>
+          </p>
+
+          <button class="price-btn">Order Now <i class="fa-solid fa-cart-shopping"></i></button>
+        </div>
+
+        <img src="carousole/WATER 3.webp" class="brand-image">
+      </div>
+    </div>
+
+    <!-- SAMSUNG -->
+    <center><i>
+        <h2 id="samsung" style="color: rgb(17,102,66);font-family: 'Audiowide', sans-serif; margin-bottom: 30px;margin-top: 60px; font-size: 50px;">SAMSUNG</h2>
+      </i></center>
+    <div class="samsung">
+      <div class="brand-box-container samsung-block">
+        <div class="brand-text">
+          <h4 style="color:red;">Samsung Model Name</h4>
+          <p style="color:white;">water gun for kids</p>
+
+          <p style="font-size: 18px;">
+            <span style="text-decoration: line-through; color: gray; font-weight:600;">$399</span>
+            &nbsp;
+            <span style="color: rgb(6,184,6); font-size:22px; font-weight:700;">$279</span>
+          </p>
+
+          <button class="price-btn">Order Now</button>
+        </div>
+
+        <img src="brands/samsung.jpg" class="brand-image">
+      </div>
+    </div>
+
+    <!-- NOKIA -->
+    <center><i>
+        <h2 id="nokia" style="color: rgb(17,102,66);font-family: 'Audiowide', sans-serif; margin-bottom: 40px;margin-top: 50px; font-size: 50px;">NOKIA</h2>
+      </i></center>
+    <div class="nokia">
+      <div class="brand-box-container nokia-block">
+        <div class="brand-text">
+          <h4 style="color:red;">Nokia Model Name</h4>
+          <p style="color:white;">water gun for kids</p>
+
+          <p style="font-size: 18px;">
+            <span style="text-decoration: line-through; color: gray; font-weight:600;">$299</span>
+            &nbsp;
+            <span style="color: rgb(6,184,6); font-size:22px; font-weight:700;">$219</span>
+          </p>
+
+          <button class="price-btn">Order Now</button>
+        </div>
+
+        <img src="brands/nokia.jpg" class="brand-image">
+      </div>
+    </div>
+  </div>
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
